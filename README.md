@@ -12,13 +12,11 @@
 - **[sysinfo](https://github.com/SKT-Shurima/homebrew-sysinfo)** — 一条命令查看系统、网络与 Docker 信息，支持 macOS、Linux 与 Windows 终端环境。
 - **[NetworkMastery](https://github.com/SKT-Shurima/NetworkMastery)** — 网络与 SD-WAN 知识库，系统整理协议、路由、安全与云原生网络。
 
-<details>
-  <summary><b>终端仪表盘</b> · 展开 GitHub 数据</summary>
-  <br />
-  <a href="https://github.com/SKT-Shurima?tab=repositories">
-    <img src="https://raw.githubusercontent.com/SKT-Shurima/SKT-Shurima/output/terminal-dashboard.svg" width="100%" alt="Shurima 的终端仪表盘：GitHub 公开资料、贡献记录、连续贡献天数与语言分布" />
-  </a>
-</details>
+## 终端仪表盘
+
+<a href="https://github.com/SKT-Shurima?tab=repositories">
+  <img src="https://raw.githubusercontent.com/SKT-Shurima/SKT-Shurima/output/terminal-dashboard.svg" width="100%" alt="Shurima 的终端仪表盘：GitHub 公开资料、贡献记录、连续贡献天数与语言分布" />
+</a>
 
 ## 贡献足迹
 
