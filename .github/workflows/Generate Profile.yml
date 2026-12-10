@@ -29,12 +29,12 @@ jobs:
       - name: Checkout profile
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
-      - name: Generate Pac-Man contribution graphs
+      - name: Generate Bomberman contribution graphs
         uses: abozanona/pacman-contribution-graph@70945878b1118303b37b88060fc7145e1a57d7b1
         with:
           github_user_name: ${{ github.repository_owner }}
           github_token: ${{ github.token }}
-          games: pacman
+          games: bomberman
 
       - name: Checkout terminal renderer
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -53,14 +53,13 @@ jobs:
         working-directory: .profile-terminal
         run: npm ci --omit=dev --ignore-scripts --no-audit --no-fund
 
-      - name: Generate terminal dashboard and toolbox
+      - name: Generate terminal dashboard
         working-directory: .profile-terminal
         env:
           GITHUB_TOKEN: ${{ github.token }}
           PROFILE_OWNER: ${{ github.repository_owner }}
         run: |
           node src/cli.js --user "$PROFILE_OWNER" --type dashboard --theme mac --output "$GITHUB_WORKSPACE/dist/terminal-dashboard.svg"
-          node src/cli.js --user "$PROFILE_OWNER" --type skills --theme mac --icons ts,js,vue,react,nodejs,python,docker,git --perline 8 --output "$GITHUB_WORKSPACE/dist/terminal-skills.svg"
 
       - name: Validate generated SVGs
         run: |
@@ -70,9 +69,8 @@ jobs:
 
           expected = (
               "terminal-dashboard.svg",
-              "terminal-skills.svg",
-              "pacman-contribution-graph.svg",
-              "pacman-contribution-graph-dark.svg",
+              "bomberman-contribution-graph.svg",
+              "bomberman-contribution-graph-dark.svg",
           )
           for name in expected:
               path = Path("dist") / name
@@ -94,4 +92,4 @@ jobs:
           github_token: ${{ github.token }}
           publish_branch: output
           publish_dir: ./dist
-          commit_message: "chore: refresh terminal and Pac-Man visuals"
+          commit_message: "chore: refresh terminal and Bomberman visuals"
