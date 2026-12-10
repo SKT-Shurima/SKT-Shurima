@@ -1,0 +1,97 @@
+name: Generate Profile
+
+on:
+  schedule:
+    # 每天北京时间 06:23 刷新，避开整点的调度高峰。
+    - cron: "23 22 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - README.md
+      - .github/workflows/Generate Profile.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-visuals-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TZ: Asia/Shanghai
+
+    steps:
+      - name: Checkout profile
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Generate Pac-Man contribution graphs
+        uses: abozanona/pacman-contribution-graph@70945878b1118303b37b88060fc7145e1a57d7b1
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          github_token: ${{ github.token }}
+          games: pacman
+
+      - name: Checkout terminal renderer
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: seuthootDev/github-readme-insight-terminal-ascii
+          ref: 51f92a86b4ec056b6c36e2dba2dc2e44e90a53d7
+          path: .profile-terminal
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+
+      - name: Install terminal renderer dependencies
+        working-directory: .profile-terminal
+        run: npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+
+      - name: Generate terminal dashboard and toolbox
+        working-directory: .profile-terminal
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROFILE_OWNER: ${{ github.repository_owner }}
+        run: |
+          node src/cli.js --user "$PROFILE_OWNER" --type dashboard --theme mac --output "$GITHUB_WORKSPACE/dist/terminal-dashboard.svg"
+          node src/cli.js --user "$PROFILE_OWNER" --type skills --theme mac --icons ts,js,vue,react,nodejs,python,docker,git --perline 8 --output "$GITHUB_WORKSPACE/dist/terminal-skills.svg"
+
+      - name: Validate generated SVGs
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree
+
+          expected = (
+              "terminal-dashboard.svg",
+              "terminal-skills.svg",
+              "pacman-contribution-graph.svg",
+              "pacman-contribution-graph-dark.svg",
+          )
+          for name in expected:
+              path = Path("dist") / name
+              root = ElementTree.parse(path).getroot()
+              if root.tag != "{http://www.w3.org/2000/svg}svg":
+                  raise SystemExit(f"Invalid SVG: {name}")
+              if path.stat().st_size < 1024:
+                  raise SystemExit(f"Incomplete SVG: {name}")
+              if name == "terminal-dashboard.svg" and any(
+                  text.strip() == "n/a" for text in root.itertext()
+              ):
+                  raise SystemExit("Dashboard data is incomplete; keeping the previous published visuals")
+              print(f"Validated {name}")
+          PY
+
+      - name: Publish generated visuals
+        uses: peaceiris/actions-gh-pages@329bcc8f12caed2cefe5a5b80781499a6f3b361b # v4
+        with:
+          github_token: ${{ github.token }}
+          publish_branch: output
+          publish_dir: ./dist
+          commit_message: "chore: refresh terminal and Pac-Man visuals"
