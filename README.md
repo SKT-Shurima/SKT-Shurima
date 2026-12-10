@@ -1,17 +1,16 @@
 # 你好，我是 Shurima
 
-**前端工程师，专注网络管理平台与工程自动化。**
+**全栈开发者，专注实用工具与产品。**
 
-主要使用 TypeScript、Vue 和 React 开发 Web 应用，关注复杂业务的交互设计与工程落地。
-也会把日常工作中的重复操作做成工具，持续整理计算机网络、SD-WAN 与云原生相关知识。
+做 Web 应用，也做命令行工具。从前端交互、后端服务到自动化流程，关注解决实际问题、减少重复操作。
 
 `TypeScript` · `Vue` · `React` · `Node.js` · `Python` · `Docker`
 
 ## 项目与实践
 
-- **[NetworkMastery](https://github.com/SKT-Shurima/NetworkMastery)** — 网络与 SD-WAN 知识库，系统整理协议、路由、安全与云原生网络。
 - **[music-tool](https://github.com/SKT-Shurima/music_unlock)** — 跨平台音乐文件处理工具，将多种加密格式的处理流程收敛到命令行。
 - **[sysinfo](https://github.com/SKT-Shurima/homebrew-sysinfo)** — 一条命令查看系统、网络与 Docker 信息，支持 macOS、Linux 与 Windows 终端环境。
+- **[NetworkMastery](https://github.com/SKT-Shurima/NetworkMastery)** — 网络与 SD-WAN 知识库，系统整理协议、路由、安全与云原生网络。
 
 <details>
   <summary><b>终端仪表盘</b> · 展开 GitHub 数据</summary>
